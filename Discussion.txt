@@ -1,0 +1,117 @@
+GROUP 3: TEAM STAKEHOLDER COMMUNICATION PORTFOLIO
+
+Project: RigAssist AI
+Participating members: [Team representative: Leonel, Jordy and Macauley.]
+Status: Draft for Group 3 review. The executive briefing and verification note
+must be checked by the team before this portfolio is submitted.
+
+Shared topic: Limiting the AI assistant to verified reference material
+
+A. TECHNICAL ARCHITECTURAL DECISION RECORD
+Audience: Developers
+
+Context
+RigAssist AI supports learning and lift planning, where an unsupported explanation
+could be mistaken for reliable rigging guidance. The bundled reference dataset
+contains 11 records, all marked unverified. The application currently has no
+configured production AI provider. Therefore, its normal Ask AI flow cannot
+provide a generated explanation from the bundled data.
+
+Decision and Status
+Implemented: Restrict reference retrieval and AI context to records meeting the
+project's verification and source-metadata requirements. Retrieve at most three
+matching records for an injectable AI provider. When no verified record matches,
+return a notice rather than an unsupported answer. When verified matches exist
+but the provider is missing, fails, or returns an invalid answer or citations,
+return their local summaries instead.
+
+Rationale and Alternatives
+The restriction favors traceable material and a controlled response over the
+greater coverage of unrestricted AI answers or displaying unverified content.
+The trade-off is that useful-looking material is withheld until it is reviewed.
+The deterministic Calculator remains separate from the assistant; recognized
+calculation requests are redirected to it rather than sent to the provider.
+
+Implementation Implications
+LocalReferenceService filters records using ReferenceRecord.isVerified, including
+review and source metadata, and applies stricter matching for AI retrieval.
+ConstrainedAIService additionally filters results, accepts nonempty provider
+answers only with citations to retrieved record IDs, and supplies fallback reasons
+and sources to AskAIView. The existing service tests cover synthetic verified
+records, citation rejection, calculation-request blocking, and fallbacks; they
+are not evidence of real-provider performance. Enabling generated answers
+requires reviewed reference content and a provider integration, followed by
+appropriate testing and review.
+
+Consequences and Trade-offs
+The gate reduces exposure to unreviewed content but does not establish that a
+generated answer is accurate or actually supported by its cited text. Calculation
+blocking uses phrase and number heuristics, so it should not be treated as a
+complete safeguard. Retrieval can also miss relevant material. A qualified
+person must check information against original sources and approve each lift.
+
+Project evidence: data/reference_records.json;
+RigAssistAI/RigAssistAI/ReferenceRecord.swift;
+RigAssistAI/RigAssistAI/Services/LocalReferenceService.swift;
+RigAssistAI/RigAssistAI/Services/ConstrainedAIService.swift;
+RigAssistAI/RigAssistAI/ContentView.swift;
+Tests/RigAssistCoreTests/ReferenceAndAIServiceTests.swift.
+
+B. USER STATUS UPDATE
+Audience: End users
+
+RigAssist AI is designed to use reviewed reference material rather than answer
+rigging questions from unreviewed information. This helps make the source of an
+answer easier to check, but it also means the assistant may be unable to answer.
+
+At present, none of the reference records bundled with the prototype has been
+verified, and no production AI provider is configured. For an ordinary question,
+expect a notice that no verified local reference was found, not an AI-generated
+explanation. The assistant directs recognized calculation requests to the
+Calculator. This restriction may not recognize every way a question is phrased.
+
+You do not need to change a setting. Use the Calculator for supported
+calculations, but do not rely on the prototype alone for a lift. Check
+information and results against the original sources, equipment ratings, and
+site requirements, and have a qualified person approve every lift.
+
+C. AI-ASSISTED EXECUTIVE BRIEFING
+Audience: Organizational leaders
+
+RigAssist AI's reference gate is an implemented risk-control design for a
+safety-sensitive prototype: the assistant is limited to verified local reference
+material and returns a notice when none matches. This supports traceability and
+reduces exposure to unreviewed material, but it does not guarantee that an AI
+answer is accurate.
+
+The current operational trade-off is limited usefulness: all 11 bundled records
+are unverified, and no production AI provider is configured. Existing tests use
+synthetic records and providers; they do not demonstrate production AI accuracy
+or prove the bundled content is safe for operational use. The Calculator is
+separate, and qualified-person review remains essential.
+
+Leadership should decide whether to prioritize qualified review of the reference
+content and evaluation of a provider integration. Those activities require
+review and testing resources; cost, timing, and production readiness have not
+been established. Until then, maintain the prototype's limitations and avoid
+presenting it as a substitute for approved lift planning.
+
+D. AI VERIFICATION NOTE
+
+Tool used: GitHub Copilot, an AI assistant using Copilot SDK in VS Code, generated
+the initial executive briefing and this draft portfolio.
+
+Verification performed: Copilot compared the briefing's claim that all 11
+bundled records are unverified with data/reference_records.json, counting the
+records and their verification statuses. It also checked the production provider
+configuration in RigAssistAI/RigAssistAI/ContentView.swift and the citation and
+fallback checks in ConstrainedAIService.swift. The evidence supports those
+specific claims; the source-ID check alone does not establish answer accuracy.
+No factual error was identified in that limited AI-assisted review.
+
+Human oversight: Group 3 must independently review the briefing, verify the cited
+evidence, confirm the participating members, and revise or approve the
+portfolio before posting. No team review is claimed here. The technical accuracy
+of the unverified rigging content and the performance of any future provider
+remain unresolved; a qualified reviewer must assess the content against its
+original sources.
