@@ -1,0 +1,108 @@
+{
+  "batches": [
+    {
+      "batches": 15,
+      "calls_per_batch": 1000,
+      "calls_per_second_from_mean": 10976281.718710097,
+      "mean_ns_per_call": 91.10553333333334,
+      "median_batch_mean_ns_per_call": 90.208,
+      "p95_batch_mean_ns_per_call": 100.25,
+      "raw_batch_mean_ns_per_call": [
+        100.25,
+        89.708,
+        89.667,
+        90.084,
+        90.542,
+        90,
+        90.333,
+        89.833,
+        91.208,
+        91.542,
+        91.625,
+        91.625,
+        90.125,
+        89.833,
+        90.208
+      ]
+    },
+    {
+      "batches": 15,
+      "calls_per_batch": 10000,
+      "calls_per_second_from_mean": 10549978.094728818,
+      "mean_ns_per_call": 94.78692666666664,
+      "median_batch_mean_ns_per_call": 90.0667,
+      "p95_batch_mean_ns_per_call": 135.8333,
+      "raw_batch_mean_ns_per_call": [
+        89.8958,
+        91.6375,
+        92.225,
+        89.6709,
+        91.3,
+        135.8333,
+        108.9166,
+        90.0667,
+        89.6083,
+        89.6625,
+        89.8042,
+        91.5791,
+        91.9166,
+        89.7541,
+        89.9333
+      ]
+    },
+    {
+      "batches": 15,
+      "calls_per_batch": 100000,
+      "calls_per_second_from_mean": 11872736.235275967,
+      "mean_ns_per_call": 84.22658266666666,
+      "median_batch_mean_ns_per_call": 83.51625,
+      "p95_batch_mean_ns_per_call": 95.09083,
+      "raw_batch_mean_ns_per_call": [
+        95.09083,
+        85.85,
+        87.29375,
+        84.7675,
+        87,
+        84.30833,
+        82.82875,
+        83.63834,
+        81.52291,
+        81.3425,
+        83.51625,
+        80.93625,
+        81.9125,
+        81.77708,
+        81.61375
+      ]
+    }
+  ],
+  "checksum": 4994217286.268486,
+  "expected_rejections": 20000,
+  "mismatches": 0,
+  "reliability_calls": 60000,
+  "timed_calls": 1665000,
+  "valid_results": 40000,
+  "warmup_calls": 10000,
+  "workload": "six fixed scenarios: four valid (including overload), two invalid; sequential in-process",
+  "environment": {
+    "measured_at_utc": "2026-12-04T05:25:37.572020+00:00",
+    "os": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64",
+    "cpu": "unavailable in this environment",
+    "logical_cpus": 8,
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0",
+    "compiler_flags": [
+      "-O"
+    ],
+    "base_commit": "91d4326db1076debdf3e7e23daddcbdc1cba1c75",
+    "working_tree_modified": true
+  },
+  "source_sha256": {
+    "RigAssistAI/RigAssistAI/Models/LiftInput.swift": "de681c6c8d88fe869031a147684922112aad4cb10e057731d1a74a205f1cf633",
+    "RigAssistAI/RigAssistAI/Models/CalculationResult.swift": "f9469f93dd84be44b612c28ae49d9c9483cd19406ba1bc4f68bb1125b95a6a24",
+    "RigAssistAI/RigAssistAI/Models/CalculationError.swift": "6367ccbe3f8047839e4485f5b9cbafcd553d8ecbec4ab3b576551cd7e2194b99",
+    "RigAssistAI/RigAssistAI/Services/CalculationEngineProtocol.swift": "5f6da83b634be3bd50d831b6d4329a1ecbe325a25eaee0d7eff49f1976ba6e1f",
+    "RigAssistAI/RigAssistAI/Services/CalculationEngine.swift": "c16015d80cf1940c7c7e58ff64896009054d0cffadb23a88546b5172a04800cb",
+    "scripts/benchmarks/main.swift": "40c9ebf0a1b0901742e5d7fc147ceb1dbdbc6b987fc89f53aa51c750a92fac75"
+  }
+}

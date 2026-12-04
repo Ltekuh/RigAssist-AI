@@ -93,6 +93,20 @@ content or evidence that the bundled records are approved. Run the
 calculation-request blocking, and provider-failure fallback. A successful
 test does not replace a real provider integration or qualified-person review.
 
+## Final calculator and architecture evidence (Unit 8)
+
+Jordy's final verification contribution is documented in
+[architecture and calculator API](docs/unit8/architecture-and-calculator.md),
+[verification and measured metrics](docs/unit8/verification-and-metrics.md), and
+[presentation speaking notes](docs/unit8/jordy-presentation-notes.md).
+The [requirements/handoff checklist](docs/unit8/requirements-and-handoff.md)
+tracks remaining team evidence and the separate individual paper. Reproduce
+local performance measurements with:
+
+```bash
+python3 scripts/run_calculator_benchmarks.py --output /tmp/calculator-benchmark.json
+```
+
 ## Development workflow
 
 `main` is the stable branch and `dev` is the integration branch. Work on
