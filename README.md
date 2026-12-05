@@ -36,10 +36,13 @@ measured from horizontal and rated capacity supplied per leg. See
 [calculation architecture, tests, and offline acceptance](docs/calculation-engine.md).
 The engine has no network or AI dependency.
 
-The AI provider interface is injectable, but no external provider or API
-credentials are configured. Until one is supplied, Ask AI can only show
-verified local reference text as a fallback; it never calculates rigging
-loads.
+An OpenAI-compatible HTTPS provider adapter now implements the injectable AI
+provider interface. It is not configured in the normal app. A debug-only live
+demo can use it with locally supplied environment settings and the synthetic
+test fixture; this demonstrates the request/citation flow, not rigging accuracy.
+The bundled records remain unverified, so normal Ask AI use cannot generate
+answers from them. See [AI integration and test evidence](docs/ai-integration.md).
+The assistant never calculates rigging loads.
 
 ## Reference dataset
 
@@ -88,10 +91,14 @@ reported in the app rather than silently ignored.
 The Xcode UI tests include a functional Reference-to-Ask-AI flow using a
 synthetic dataset and deterministic test provider. The fixture is available
 only in debug builds when the UI tests opt in; it is not reviewed rigging
-content or evidence that the bundled records are approved. Run the
-`RigAssistAIUITests` target in Xcode on an iOS Simulator to check this flow,
-calculation-request blocking, and provider-failure fallback. A successful
-test does not replace a real provider integration or qualified-person review.
+content or evidence that the bundled records are approved. A separate
+`--ui-demo-live-ai` debug launch argument can exercise the HTTPS provider using
+the same synthetic fixture; configure it as described in
+[AI integration and test evidence](docs/ai-integration.md). Run the
+`RigAssistAIUITests` target in Xcode on an iOS Simulator to check the
+deterministic flow, calculation-request blocking, and provider-failure
+fallback. Tests and a synthetic live demo do not replace qualified-person
+review.
 
 ## Development workflow
 
