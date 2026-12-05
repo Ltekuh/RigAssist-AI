@@ -1,124 +1,200 @@
-# RigAssist AI
+RigAssist AI
 
-RigAssist AI is a prototype exploring how a digital assistant can support
-rigging and lift-planning workflows. It includes a SwiftUI calculator interface,
-a deterministic local calculation engine, a read-only local reference library,
-and a constrained Ask AI interface.
+RigAssist AI is a native iOS prototype exploring how a digital assistant can support rigging and lift-planning workflows. The application combines a SwiftUI interface, deterministic local Calculation Engine, read-only local Reference Library, and constrained Ask AI workflow.
 
-## Important safety note
+The system is intentionally designed so that generative AI cannot perform or override safety-critical rigging calculations. Supported calculations are handled exclusively by the deterministic Calculation Engine, while Ask AI is limited to explanatory guidance grounded in eligible verified reference information.
 
-This project is for learning and planning support only. It is not a substitute
-for applicable standards, manufacturer instructions, equipment capacity tags,
-site requirements, or the judgment of a qualified person. Verify information
-against its original source and have a qualified person approve every lift.
+Important Safety Note
+
+This project is for learning and planning support only. It is not a substitute for applicable standards, manufacturer instructions, equipment capacity tags, site requirements, or the judgment of a qualified person. Verify information against its original source and have a qualified person approve every lift.
+
 Never use this prototype as the sole basis for a lifting decision.
 
-All records in the bundled dataset are currently marked **unverified**, so the
-Reference and Ask AI screens deliberately return no record content. Passing
-the data validator checks structure and required fields; it does not verify
-technical accuracy or approve content for operational use.
+All records in the bundled production dataset are currently marked unverified, so the Reference and Ask AI workflows deliberately prevent those records from being presented as approved reference information. Passing the data validator confirms structure and required metadata; it does not verify technical accuracy or approve content for operational use.
 
-## What is in this repository
+Core Features
 
-| Path | Purpose |
-| --- | --- |
-| [`data/reference_records.json`](data/reference_records.json) | Bundled, read-only reference dataset. |
-| [`RigAssistAI/RigAssistAI/ReferenceRecord.swift`](RigAssistAI/RigAssistAI/ReferenceRecord.swift) | Codable Swift models and a loader for the dataset. |
-| [`RigAssistAI/RigAssistAI/Services/LocalReferenceService.swift`](RigAssistAI/RigAssistAI/Services/LocalReferenceService.swift) | Offline topic/tag search that returns only verified records. |
-| [`RigAssistAI/RigAssistAI/Services/ConstrainedAIService.swift`](RigAssistAI/RigAssistAI/Services/ConstrainedAIService.swift) | Reference-grounded AI orchestration and controlled offline fallbacks. |
-| [`docs/reference-data.md`](docs/reference-data.md) | Dataset schema, field requirements, and content rules. |
-| [`scripts/validate_reference_data.py`](scripts/validate_reference_data.py) | Checks the JSON dataset against the schema rules. |
-| [`.github/workflows/validate-reference-data.yml`](.github/workflows/validate-reference-data.yml) | GitHub Actions workflow that validates changes to the dataset and validator. |
+Deterministic Calculator
 
-The calculator uses `CalculationEngine` through the existing shared protocol.
-It supports a vertical hitch and an equal-share two-leg bridle, with angles
-measured from horizontal and rated capacity supplied per leg. See
-[calculation architecture, tests, and offline acceptance](docs/calculation-engine.md).
-The engine has no network or AI dependency.
+The Calculator uses CalculationEngine through the shared calculation protocol.
 
-The AI provider interface is injectable, but no external provider or API
-credentials are configured. Until one is supplied, Ask AI can only show
-verified local reference text as a fallback; it never calculates rigging
-loads.
+The current prototype supports:
 
-## Reference dataset
+* Vertical hitch calculations
+* Equal-share two-leg bridle calculations
+* Sling angles measured from horizontal
+* Rated capacity supplied per leg
+* Input validation and safety messaging
+* Load/tension per-leg results
+* Utilization and capacity status
 
-The JSON file has dataset-level metadata (`schemaVersion`, `datasetVersion`,
-and `disclaimer`) and a list of reference records. Each record includes a
-stable ID, topic, category, search tags, user-facing summary, AI context,
-optional related calculation, source details, and verification status.
+The Calculation Engine has no network or AI dependency.
 
-The dataset is designed to be read-only at runtime. Records should be
-traceable to their source, and the app should display both the disclaimer and
-source wherever reference content appears. See
-[`docs/reference-data.md`](docs/reference-data.md) for the full schema and
-requirements for changing or adding records.
+See docs/calculation-engine.md for calculation architecture, assumptions, tests, and offline acceptance information.
 
-## Validate the data
+Reference Library
 
-Python 3 is required. From the repository root, run:
+The Reference Library uses a bundled, read-only JSON dataset and LocalReferenceService.
 
-```bash
+Only records satisfying the application’s verification requirements are eligible to appear as verified references. Unverified production records are intentionally excluded from approved-reference results.
+
+See docs/reference-data.md for the dataset schema, field requirements, verification rules, and content requirements.
+
+Ask AI
+
+Ask AI uses ConstrainedAIService to maintain a boundary between generative AI and deterministic calculation functionality.
+
+The AI workflow is designed to:
+
+* Block calculation requests
+* Use only eligible verified reference records as context
+* Validate citations against supplied records
+* Reject unsupported or invalid responses
+* Fall back safely when verified information or a provider is unavailable
+* Never override deterministic Calculator results
+
+The AI provider interface is injectable, but no external provider or API credentials are currently configured. Until a provider is supplied, Ask AI can only use the application’s defined local fallback behavior.
+
+Application Navigation
+
+The native SwiftUI application contains three primary areas:
+
+1. Calculator — Deterministic supported rigging calculations.
+2. Reference — Search and review eligible verified local reference information.
+3. Ask AI — Constrained explanatory guidance using eligible verified reference context.
+
+See the RigAssist AI User Guide for detailed usage instructions and application limitations.
+
+Repository Documentation
+
+Document	Purpose
+docs/user-guide.md	End-user instructions, safety behavior, application navigation, and limitations.
+docs/installation-guide.md	Development setup, build, testing, validation, CI, and troubleshooting instructions.
+docs/team-contributions.md	Team roles, completed contributions, shared work, and final capstone responsibilities.
+docs/calculation-engine.md	Calculation architecture, formulas, assumptions, testing, and offline acceptance.
+docs/reference-data.md	Reference-data schema, source requirements, verification rules, and content requirements.
+
+Repository Structure
+
+Path	Purpose
+data/reference_records.json	Bundled, read-only production reference dataset.
+RigAssistAI/RigAssistAI/ReferenceRecord.swift	Codable Swift models and dataset loader.
+RigAssistAI/RigAssistAI/Services/CalculationEngine.swift	Deterministic production calculation implementation.
+RigAssistAI/RigAssistAI/Services/LocalReferenceService.swift	Offline reference retrieval restricted to verified records.
+RigAssistAI/RigAssistAI/Services/ConstrainedAIService.swift	Reference-grounded AI orchestration, safeguards, citation validation, and fallbacks.
+scripts/validate_reference_data.py	Reference-dataset validation tool.
+.github/workflows/	Automated GitHub Actions workflows.
+
+Reference Dataset
+
+The bundled JSON file contains dataset-level metadata including schemaVersion, datasetVersion, and a disclaimer, along with the reference records.
+
+Each record includes a stable ID, topic, category, search tags, user-facing summary, AI context, optional related calculation, source details, and verification status.
+
+The dataset is read-only at runtime. Records should remain traceable to their original sources, and records must not be marked verified until the required source and qualified review requirements have been satisfied.
+
+Validate Reference Data
+
+Python 3 is required.
+
+From the repository root, run:
+
 python3 scripts/validate_reference_data.py data/reference_records.json
-```
 
-The script exits with a non-zero status and reports validation errors if the
-file cannot be parsed or does not meet the required structure and content
-rules. You can also pass a different JSON file as the first argument:
+The script exits with a non-zero status and reports validation errors if the dataset cannot be parsed or does not satisfy the required structure and content rules.
 
-```bash
-python3 scripts/validate_reference_data.py path/to/reference_records.json
-```
+To run the focused Python validation tests:
 
-Run the validator's focused tests with
-`python3 -m unittest discover -s Tests -p 'test_*.py'`.
+python3 -m unittest discover -s Tests -p 'test_*.py'
 
-[`.github/workflows/validate-reference-data.yml`](.github/workflows/validate-reference-data.yml)
-contains the workflow definition for this validation.
+Build and Test
 
-## Build and test
+Portable Swift Tests
 
-Run the combined calculation engine and Reference/AI service tests from the
-repository root with `swift test`. Both suites share the `RigAssistCore` package
-and `RigAssistCoreTests` target. Building or running the SwiftUI app and its UI tests
-requires Xcode on macOS and an iOS Simulator. The Xcode project bundles
-`data/reference_records.json` read-only; a missing or malformed resource is
-reported in the app rather than silently ignored.
+Run the combined Calculation Engine and Reference/AI service tests from the repository root:
 
-The Xcode UI tests include a functional Reference-to-Ask-AI flow using a
-synthetic dataset and deterministic test provider. The fixture is available
-only in debug builds when the UI tests opt in; it is not reviewed rigging
-content or evidence that the bundled records are approved. Run the
-`RigAssistAIUITests` target in Xcode on an iOS Simulator to check this flow,
-calculation-request blocking, and provider-failure fallback. A successful
-test does not replace a real provider integration or qualified-person review.
+swift test
 
-## Development workflow
+The suites share the RigAssistCore package and RigAssistCoreTests target.
 
-`main` is the stable branch and `dev` is the integration branch. Work on
-`feature/<name>-<topic>` branches, then open a pull request into `dev`; do not
-develop directly on `main` or `dev`. Require at least one review from someone
-other than the author, and request changes when integration or safety
-requirements are not met. Merge `dev` into `main` only after the combined app
-has been built and the UI, calculation, reference, and AI components have been
-integration-tested.
+During the final repository audit, 26 portable Swift tests completed successfully with zero failures.
 
-AI assistance may be used for test generation and code improvement. Review
-AI-assisted changes manually, build and test them, and have them peer-reviewed
-through the same pull request process. Rigging calculations remain
-deterministic and must be checked against approved calculation rules; AI
-answers are not calculation results.
+Native iOS Testing
 
-## Contributing
+Building and running the SwiftUI application and native UI tests requires Xcode on macOS and an installed iOS Simulator.
+
+The Xcode UI tests exercise integrated application behavior including:
+
+* Reference-to-Ask-AI integration
+* Calculation-request blocking
+* Provider-failure fallback
+* Navigation behavior
+* Test-only verified-reference grounding
+
+The Reference-to-Ask-AI test uses a synthetic dataset and deterministic test provider available only when the UI tests explicitly opt into the fixture. The synthetic fixture is not reviewed rigging content and does not alter the verification status of the bundled production dataset.
+
+Code Coverage
+
+Final Xcode analysis measured:
+
+81.4% application code coverage across 4,788 executable lines.
+
+Several integrated application components exceeded 90% coverage, including the Calculator interface, Calculator results, Reference Library, Ask AI interface, and primary application navigation.
+
+Code coverage is evaluated alongside behavioral testing, peer review, validation, and integration testing rather than treated as the sole measure of software quality.
+
+Continuous Integration and Quality Controls
+
+GitHub Actions provides automated repository-quality checks.
+
+The project uses automated checks for:
+
+* Calculation and portable Swift testing
+* Reference-data validation
+* CodeQL static security analysis
+
+The team additionally uses:
+
+* Native Xcode UI testing
+* Xcode code-coverage analysis
+* Feature branches
+* Pull requests
+* Peer review
+* Integration testing before promotion to stable branches
+
+Development Workflow
+
+main is the stable branch and dev is the integration branch.
+
+Development occurs on feature/<name>-<topic> branches. Feature changes are submitted through pull requests into dev rather than developed directly on main or dev.
+
+Changes should receive review from someone other than the author when possible, particularly when integration or safety behavior is affected.
+
+dev should be promoted to main only after the integrated application has been built and Calculator, Reference, Ask AI, automated testing, and documentation have been reviewed.
+
+AI assistance may be used for test generation, documentation support, troubleshooting, and code improvement. AI-assisted changes remain subject to human review, testing, and the same pull-request process as other changes.
+
+Rigging calculations remain deterministic and must be evaluated against approved calculation rules. AI-generated responses are not calculation results.
+
+Contributing Reference Content
 
 When adding or changing reference content:
 
-1. Follow the schema and content rules in
-   [`docs/reference-data.md`](docs/reference-data.md).
-2. Keep record IDs stable and unique; use the `REF-###` format for new IDs.
-3. Update the dataset version when records change. Update the schema version
-   when the data structure changes.
-4. Keep each record's source and verification details accurate. Do not mark a
-   record verified until it has been reviewed against its original source.
-5. Run the validator and include relevant documentation updates with schema
-   changes.
+1. Follow the schema and content requirements in docs/reference-data.md.
+2. Keep record IDs stable and unique using the REF-### format for new records.
+3. Update the dataset version when records change.
+4. Update the schema version when the data structure changes.
+5. Keep source and verification metadata accurate.
+6. Do not mark a record verified until it has completed the required review against its original source.
+7. Run the validator and associated tests before submitting the change.
+8. Include relevant documentation updates when changing the schema or verification process.
+
+Team
+
+RigAssist AI was developed by:
+
+* Jordy Gastelum — Lead Architect
+* Macauley Wain — Interface Designer
+* Leonel Akoro — Integration Lead
+
+See docs/team-contributions.md for detailed responsibilities and contribution information.
