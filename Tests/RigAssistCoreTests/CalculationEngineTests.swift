@@ -92,3 +92,53 @@ final class CalculationEngineTests: XCTestCase {
         XCTAssertEqual(try baseline.get().tensionPerLegLb, 2_886.751345948129, accuracy: 1e-9)
     }
 }
+
+extension CalculationEngineTests {
+    func testVerticalCapacityBoundaryUsesUnroundedTension() throws {
+        for (capacity, expected) in [(5_000.0.nextDown, false), (5_000.0, true),
+                                     (5_000.0.nextUp, true)] {
+            let result = try engine.calculate(input: input(capacity: capacity,
+                configuration: .verticalHitch, angle: nil)).get()
+            XCTAssertEqual(result.withinRatedCapacity, expected)
+        }
+    }
+
+    func testSupportedAngleSweepHasPhysicalBoundsAndMonotonicTension() throws {
+        for weight in [1.0, 5_000, 1_000_000] {
+            var previousTension = Double.infinity
+            for step in 0...240 {
+                let angle = 30 + Double(step) / 4
+                let result = try engine.calculate(input: input(weight,
+                    capacity: weight, angle: angle)).get()
+                XCTAssertTrue(result.angleMultiplier.isFinite)
+                XCTAssertGreaterThanOrEqual(result.angleMultiplier, 1)
+                XCTAssertLessThanOrEqual(result.angleMultiplier, 2)
+                XCTAssertGreaterThanOrEqual(result.tensionPerLegLb, weight / 2)
+                XCTAssertLessThanOrEqual(result.tensionPerLegLb, weight)
+                XCTAssertLessThanOrEqual(result.tensionPerLegLb, previousTension)
+                XCTAssertTrue(result.withinRatedCapacity)
+                previousTension = result.tensionPerLegLb
+            }
+        }
+    }
+
+    func testLoadAndCapacityScalingAtFractionalAngle() throws {
+        let baseline = try engine.calculate(input: input(1_250, capacity: 2_000, angle: 37.5)).get()
+        let scaled = try engine.calculate(input: input(5_000, capacity: 8_000, angle: 37.5)).get()
+        XCTAssertEqual(scaled.angleMultiplier, baseline.angleMultiplier)
+        XCTAssertEqual(scaled.tensionPerLegLb, baseline.tensionPerLegLb * 4, accuracy: 1e-9)
+        XCTAssertEqual(scaled.loadPerLegLb, baseline.loadPerLegLb * 4)
+        XCTAssertEqual(scaled.utilization, baseline.utilization, accuracy: 1e-12)
+        XCTAssertEqual(scaled.withinRatedCapacity, baseline.withinRatedCapacity)
+    }
+
+    func testExtremeRepresentableAndUnderflowingRatios() throws {
+        let largest = try engine.calculate(input: input(.greatestFiniteMagnitude,
+            capacity: .greatestFiniteMagnitude, configuration: .verticalHitch, angle: nil)).get()
+        XCTAssertEqual(largest.utilization, 1)
+        XCTAssertTrue(largest.withinRatedCapacity)
+        XCTAssertEqual(engine.calculate(input: input(.leastNonzeroMagnitude,
+            capacity: .greatestFiniteMagnitude, configuration: .verticalHitch, angle: nil)),
+            .failure(.invalidNumber))
+    }
+}
