@@ -52,6 +52,13 @@ The AI workflow is designed to:
 * Reject unsupported or invalid responses
 * Fall back safely when verified information or a provider is unavailable
 * Never override deterministic Calculator results
+An OpenAI-compatible HTTPS provider adapter now implements the injectable AI
+provider interface. It is not configured in the normal app. A debug-only live
+demo can use it with locally supplied environment settings and the synthetic
+test fixture; this demonstrates the request/citation flow, not rigging accuracy.
+The bundled records remain unverified, so normal Ask AI use cannot generate
+answers from them. See [AI integration and test evidence](docs/ai-integration.md).
+The assistant never calculates rigging loads.
 
 The AI provider interface is injectable, but no external provider or API credentials are currently configured. Until a provider is supplied, Ask AI can only use the application’s defined local fallback behavior.
 
@@ -116,6 +123,31 @@ Run the combined Calculation Engine and Reference/AI service tests from the repo
 swift test
 
 The suites share the RigAssistCore package and RigAssistCoreTests target.
+The Xcode UI tests include a functional Reference-to-Ask-AI flow using a
+synthetic dataset and deterministic test provider. The fixture is available
+only in debug builds when the UI tests opt in; it is not reviewed rigging
+content or evidence that the bundled records are approved. A separate
+`--ui-demo-live-ai` debug launch argument can exercise the HTTPS provider using
+the same synthetic fixture; configure it as described in
+[AI integration and test evidence](docs/ai-integration.md). Run the
+`RigAssistAIUITests` target in Xcode on an iOS Simulator to check the
+deterministic flow, calculation-request blocking, and provider-failure
+fallback. Tests and a synthetic live demo do not replace qualified-person
+review.
+
+## Final calculator and architecture evidence (Unit 8)
+
+Jordy's final verification contribution is documented in
+[architecture and calculator API](docs/unit8/architecture-and-calculator.md),
+[verification and measured metrics](docs/unit8/verification-and-metrics.md), and
+[presentation speaking notes](docs/unit8/jordy-presentation-notes.md).
+The [requirements/handoff checklist](docs/unit8/requirements-and-handoff.md)
+tracks remaining team evidence and the separate individual paper. Reproduce
+local performance measurements with:
+
+```bash
+python3 scripts/run_calculator_benchmarks.py --output /tmp/calculator-benchmark.json
+```
 
 During the final repository audit, 26 portable Swift tests completed successfully with zero failures.
 

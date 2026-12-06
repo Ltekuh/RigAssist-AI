@@ -77,8 +77,11 @@ record carries source metadata so any statement can be traced.
 - The offline Reference Service filters out every record that is not `verified`.
 - Ask AI retrieves only those same verified records. If none match, the question is unsupported,
   or an AI provider is unavailable, the service returns a controlled fallback and never calculates.
-- The AI provider is an injectable interface only. An external provider and its secure credential
-  configuration must be selected before generated AI answers can be enabled.
+- The AI provider interface has an OpenAI-compatible HTTPS adapter. It requires a configured
+  endpoint, model, and API key; credentials are read from local process environment and are not
+  bundled in the app. The adapter is enabled only in the debug-only synthetic live demo. A
+  production integration still requires a provider credential architecture appropriate for the
+  deployed app.
 
 ## Current approval status
 
@@ -90,8 +93,9 @@ not constitute technical approval.
 The UI integration tests use a separate, explicitly labeled synthetic fixture and a deterministic
 test provider, enabled only by a debug-build launch argument. They exercise navigation, citation,
 calculation blocking, and provider-failure fallback without changing the bundled approval status.
-Run `RigAssistAIUITests` with Xcode and an iOS Simulator; these tests do not establish technical
-accuracy or exercise an external AI provider.
+A separate debug-only `--ui-demo-live-ai` flow can call the OpenAI-compatible adapter using that
+synthetic fixture. Neither the UI tests nor this demo establish technical accuracy or approve any
+bundled record. See [AI integration and test evidence](./ai-integration.md).
 
 ## Open items for team sign-off
 
