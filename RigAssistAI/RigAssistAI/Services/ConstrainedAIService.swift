@@ -26,6 +26,7 @@ enum AIProviderError: Error, LocalizedError {
     case unavailable
     case requestFailed
     case invalidResponse
+    case misconfigured
 
     var errorDescription: String? {
         switch self {
@@ -35,6 +36,8 @@ enum AIProviderError: Error, LocalizedError {
             return "The AI provider request failed."
         case .invalidResponse:
             return "The AI provider returned an invalid response."
+        case .misconfigured:
+            return "The AI provider configuration is incomplete or invalid."
         }
     }
 }

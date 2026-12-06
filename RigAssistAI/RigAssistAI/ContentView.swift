@@ -136,6 +136,10 @@ struct ContentView: View {
 
         do {
             #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("--ui-demo-live-ai") {
+                referenceService = UITestIntegrationFixture.referenceService
+                return
+            }
             if ProcessInfo.processInfo.arguments.contains("--ui-testing-reference-flow") {
                 referenceService = UITestIntegrationFixture.referenceService
                 return
@@ -149,6 +153,9 @@ struct ContentView: View {
 
     private var integrationTestProvider: (any AIAnswerProviding)? {
         #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--ui-demo-live-ai") {
+            return OpenAICompatibleAIProvider.fromEnvironment()
+        }
         if ProcessInfo.processInfo.arguments.contains("--ui-testing-reference-flow") {
             return UITestIntegrationFixture.Provider(
                 fail: ProcessInfo.processInfo.arguments.contains("--ui-testing-provider-failure")

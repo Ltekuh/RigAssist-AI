@@ -7,6 +7,9 @@
 
 import XCTest
 @testable import RigAssistCore
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 final class ReferenceAndAIServiceTests: XCTestCase {
     func testReferenceServiceReturnsOnlyVerifiedRecordsOffline() {
@@ -297,6 +300,133 @@ final class ReferenceAndAIServiceTests: XCTestCase {
         XCTAssertEqual(response.sources, [approved])
         XCTAssertEqual(response.sources.first?.source, approved.source)
         XCTAssertFalse(response.isFallback)
+    }
+
+    func testOpenAICompatibleProviderSendsContextAndParsesCitations() async throws {
+        let approved = record(id: "REF-001", status: .verified, topic: "Sling angle")
+        let provider = try OpenAICompatibleAIProvider(
+            endpoint: URL(string: "https://provider.example/v1/chat/completions")!,
+            model: "test-model",
+            apiKey: "test-key",
+            transport: { request in
+                XCTAssertEqual(request.httpMethod, "POST")
+                XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer test-key")
+                let body = try XCTUnwrap(request.httpBody)
+                let object = try XCTUnwrap(
+                    JSONSerialization.jsonObject(with: body) as? [String: Any]
+                )
+                XCTAssertEqual(object["model"] as? String, "test-model")
+                XCTAssertEqual(object["response_format"] as? [String: String], ["type": "json_object"])
+                let messages = try XCTUnwrap(object["messages"] as? [[String: String]])
+                XCTAssertTrue(messages[1]["content"]?.contains("Approved AI context for Sling angle.") == true)
+
+                let responseBody = Data(
+                    #"{"choices":[{"message":{"content":"{\"answer\":\"Grounded answer.\",\"citedRecordIDs\":[\"REF-001\"]}"}}]}"#
+                        .utf8
+                )
+                let response = try XCTUnwrap(
+                    HTTPURLResponse(
+                        url: request.url!,
+                        statusCode: 200,
+                        httpVersion: nil,
+                        headerFields: nil
+                    )
+                )
+                return (responseBody, response)
+            }
+        )
+
+        let answer = try await provider.answer(
+            question: "How does sling angle affect tension?",
+            using: [approved]
+        )
+
+        XCTAssertEqual(answer.text, "Grounded answer.")
+        XCTAssertEqual(answer.citedRecordIDs, [approved.id])
+    }
+
+    func testOpenAICompatibleProviderRequiresHTTPSAndCompleteConfiguration() {
+        XCTAssertThrowsError(
+            try OpenAICompatibleAIProvider(
+                endpoint: URL(string: "http://provider.example/v1/chat/completions")!,
+                model: "test-model",
+                apiKey: "test-key"
+            )
+        )
+        XCTAssertNil(OpenAICompatibleAIProvider.fromEnvironment([:]))
+        XCTAssertNotNil(
+            OpenAICompatibleAIProvider.fromEnvironment([
+                "RIGASSIST_AI_API_KEY": "test-key"
+            ])
+        )
+    }
+
+    func testPartialProviderEnvironmentShowsConfigurationFallback() async {
+        let approved = record(id: "REF-001", status: .verified, topic: "Sling angle")
+        let provider = OpenAICompatibleAIProvider.fromEnvironment([
+            "RIGASSIST_AI_API_KEY": "test-key"
+        ])
+        let response = await ConstrainedAIService(
+            referenceService: LocalReferenceService(dataset: dataset(records: [approved])),
+            provider: provider
+        ).ask("sling angle")
+
+        XCTAssertTrue(response.isFallback)
+        XCTAssertEqual(response.sources, [approved])
+        XCTAssertTrue(response.fallbackReason?.contains("configuration") == true)
+    }
+
+    func testOpenAICompatibleProviderMapsAuthenticationFailureToUnavailable() async throws {
+        let provider = try OpenAICompatibleAIProvider(
+            endpoint: URL(string: "https://provider.example/v1/chat/completions")!,
+            model: "test-model",
+            apiKey: "test-key",
+            transport: { request in
+                let response = try XCTUnwrap(
+                    HTTPURLResponse(
+                        url: request.url!,
+                        statusCode: 401,
+                        httpVersion: nil,
+                        headerFields: nil
+                    )
+                )
+                return (Data(), response)
+            }
+        )
+
+        do {
+            _ = try await provider.answer(question: "test", using: [])
+            XCTFail("Expected authentication failure.")
+        } catch let error as AIProviderError {
+            XCTAssertEqual(error.localizedDescription, AIProviderError.unavailable.localizedDescription)
+        }
+    }
+
+    func testLocalAIReferenceRetrievalBenchmarkForElevenRecords() {
+        let records = (1...11).map { index in
+            record(
+                id: String(format: "REF-%03d", index),
+                status: .verified,
+                topic: "Sling angle reference \(index)"
+            )
+        }
+        let service = LocalReferenceService(dataset: dataset(records: records))
+        let iterations = 1_000
+        let start = ContinuousClock.now
+        var matchCount = 0
+
+        for _ in 0..<iterations {
+            matchCount += service.searchForAI(query: "sling angle", limit: 3).count
+        }
+
+        let duration = start.duration(to: .now)
+        let elapsedMilliseconds = Double(duration.components.seconds) * 1_000
+            + Double(duration.components.attoseconds) / 1_000_000_000_000_000
+        XCTAssertEqual(matchCount, iterations * 3)
+        print(
+            "AI reference benchmark: \(iterations) searches over 11 records, "
+                + "\(String(format: "%.3f", elapsedMilliseconds)) ms total"
+        )
     }
 
     func testBlockedAndUnsupportedQuestionsNeverInvokeProvider() async {

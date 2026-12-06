@@ -33,6 +33,7 @@ let package = Package(
                 "Models/LiftInput.swift",
                 "Services/AIServiceProtocol.swift",
                 "Services/ConstrainedAIService.swift",
+                "Services/OpenAICompatibleAIProvider.swift",
                 "Services/LocalReferenceService.swift",
                 "Services/ReferenceServiceProtocol.swift"
             ]
