@@ -1,0 +1,40 @@
+{
+  "file": "RigAssistAI/RigAssistAI/Services/CalculationEngine.swift",
+  "scope": "Swift package core tests; not app/UI coverage; no branch coverage reported by this exporter",
+  "source_sha256": "c16015d80cf1940c7c7e58ff64896009054d0cffadb23a88546b5172a04800cb",
+  "summary": {
+    "branches": {
+      "count": 0,
+      "covered": 0,
+      "notcovered": 0,
+      "percent": 0
+    },
+    "functions": {
+      "count": 1,
+      "covered": 1,
+      "percent": 100
+    },
+    "instantiations": {
+      "count": 1,
+      "covered": 1,
+      "percent": 100
+    },
+    "lines": {
+      "count": 55,
+      "covered": 55,
+      "percent": 100
+    },
+    "mcdc": {
+      "count": 0,
+      "covered": 0,
+      "notcovered": 0,
+      "percent": 0
+    },
+    "regions": {
+      "count": 26,
+      "covered": 26,
+      "notcovered": 0,
+      "percent": 100
+    }
+  }
+}

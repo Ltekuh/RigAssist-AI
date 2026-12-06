@@ -1,0 +1,72 @@
+Test Suite 'All tests' started at 2026-12-04 14:27:07.719.
+Test Suite 'RigAssistCoreTests.xctest' started at 2026-12-04 14:27:07.720.
+Test Suite 'CalculationEngineTests' started at 2026-12-04 14:27:07.720.
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testAngleValidation]' started.
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testAngleValidation]' passed (0.000 seconds).
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testCapacityBoundaryUsesUnroundedTension]' started.
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testCapacityBoundaryUsesUnroundedTension]' passed (0.000 seconds).
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testExtremeRepresentableAndUnderflowingRatios]' started.
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testExtremeRepresentableAndUnderflowingRatios]' passed (0.000 seconds).
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testFractionalInputs]' started.
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testFractionalInputs]' passed (0.000 seconds).
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testKnownBridleAngles]' started.
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testKnownBridleAngles]' passed (0.000 seconds).
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testLoadAndCapacityScalingAtFractionalAngle]' started.
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testLoadAndCapacityScalingAtFractionalAngle]' passed (0.000 seconds).
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testRejectsInvalidWeightsAndCapacities]' started.
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testRejectsInvalidWeightsAndCapacities]' passed (0.000 seconds).
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testRejectsUnrepresentableDerivedValues]' started.
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testRejectsUnrepresentableDerivedValues]' passed (0.000 seconds).
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testRepeatableLocalCalculationsWithoutExternalServices]' started.
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testRepeatableLocalCalculationsWithoutExternalServices]' passed (0.000 seconds).
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testSupportedAngleSweepHasPhysicalBoundsAndMonotonicTension]' started.
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testSupportedAngleSweepHasPhysicalBoundsAndMonotonicTension]' passed (0.002 seconds).
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testVerticalCapacityBoundaryUsesUnroundedTension]' started.
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testVerticalCapacityBoundaryUsesUnroundedTension]' passed (0.000 seconds).
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testVerticalHitch]' started.
+Test Case '-[RigAssistCoreTests.CalculationEngineTests testVerticalHitch]' passed (0.000 seconds).
+Test Suite 'CalculationEngineTests' passed at 2026-12-04 14:27:07.725.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'ReferenceAndAIServiceTests' started at 2026-12-04 14:27:07.725.
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testAIProviderDoesNotReceiveBroadlyMatchedUnrelatedRecords]' started.
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testAIProviderDoesNotReceiveBroadlyMatchedUnrelatedRecords]' passed (0.002 seconds).
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testAIRejectsRecordsWithoutCompleteReviewAndSourceMetadata]' started.
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testAIRejectsRecordsWithoutCompleteReviewAndSourceMetadata]' passed (0.001 seconds).
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testAIRejectsUnverifiedRecordsReturnedByReferenceService]' started.
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testAIRejectsUnverifiedRecordsReturnedByReferenceService]' passed (0.000 seconds).
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testAISearchRejectsRecordsMatchingOnlyABroadSharedWord]' started.
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testAISearchRejectsRecordsMatchingOnlyABroadSharedWord]' passed (0.001 seconds).
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testAIUsesProviderOnlyWithVerifiedSources]' started.
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testAIUsesProviderOnlyWithVerifiedSources]' passed (0.001 seconds).
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testAIWithoutMatchingVerifiedMaterialFallsBackWithoutSources]' started.
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testAIWithoutMatchingVerifiedMaterialFallsBackWithoutSources]' passed (0.000 seconds).
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testBlockedAndUnsupportedQuestionsNeverInvokeProvider]' started.
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testBlockedAndUnsupportedQuestionsNeverInvokeProvider]' passed (0.000 seconds).
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testBundledDatasetDecodesOfflineAndUnverifiedRecordsStayHidden]' started.
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testBundledDatasetDecodesOfflineAndUnverifiedRecordsStayHidden]' passed (0.001 seconds).
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testCalculationQuestionIsNotSentToAIProvider]' started.
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testCalculationQuestionIsNotSentToAIProvider]' passed (0.000 seconds).
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testEmptyProviderResponseUsesOfflineReferenceText]' started.
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testEmptyProviderResponseUsesOfflineReferenceText]' passed (0.001 seconds).
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testEmptyQuestionGetsControlledFallback]' started.
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testEmptyQuestionGetsControlledFallback]' passed (0.000 seconds).
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testFunctionalFlowSuppliesOnlyMatchingVerifiedRecordsAndReturnsCitation]' started.
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testFunctionalFlowSuppliesOnlyMatchingVerifiedRecordsAndReturnsCitation]' passed (0.001 seconds).
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testMissingOrMixedCitationsFallBackToLocalReference]' started.
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testMissingOrMixedCitationsFallBackToLocalReference]' passed (0.001 seconds).
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testMissingProviderUsesOfflineReferenceText]' started.
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testMissingProviderUsesOfflineReferenceText]' passed (0.001 seconds).
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testProviderCannotCiteRecordsOutsideVerifiedContext]' started.
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testProviderCannotCiteRecordsOutsideVerifiedContext]' passed (0.001 seconds).
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testProviderFailureFallsBackToOfflineReferenceText]' started.
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testProviderFailureFallsBackToOfflineReferenceText]' passed (0.001 seconds).
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testReferenceSearchNormalizesQueriesAndHonorsLimit]' started.
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testReferenceSearchNormalizesQueriesAndHonorsLimit]' passed (0.001 seconds).
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testReferenceServiceReturnsOnlyVerifiedRecordsOffline]' started.
+Test Case '-[RigAssistCoreTests.ReferenceAndAIServiceTests testReferenceServiceReturnsOnlyVerifiedRecordsOffline]' passed (0.000 seconds).
+Test Suite 'ReferenceAndAIServiceTests' passed at 2026-12-04 14:27:07.740.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.013 (0.014) seconds
+Test Suite 'RigAssistCoreTests.xctest' passed at 2026-12-04 14:27:07.740.
+	 Executed 30 tests, with 0 failures (0 unexpected) in 0.017 (0.020) seconds
+Test Suite 'All tests' passed at 2026-12-04 14:27:07.740.
+	 Executed 30 tests, with 0 failures (0 unexpected) in 0.017 (0.021) seconds
